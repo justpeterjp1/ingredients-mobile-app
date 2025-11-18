@@ -1,12 +1,21 @@
-import React from 'react';
+
 import {View, Text, StyleSheet, TextInput, TouchableOpacity} from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
-export default function AddItem ({title}) {
 
+
+export default function AddItem ({title, addItem, setText, text}) {
+   
+
+    const onChange = textValue => setText(textValue);
     return (
         <View>
-            <TextInput placeholder="Add Item..." style={styles.input} />
-            <TouchableOpacity style={styles.btn}>
+            <TextInput placeholder="Add Item..." 
+            onChangeText={onChange}
+            value={text}
+            style={styles.input} />
+            <TouchableOpacity
+            onPress={() => addItem(text)} 
+            style={styles.btn}>
                 <Text style={styles.btnText}><FontAwesome name="plus" size={20} /> Add Item</Text>
                 
             </TouchableOpacity>
